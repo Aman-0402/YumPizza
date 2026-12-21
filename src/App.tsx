@@ -1,0 +1,47 @@
+import { MessageCircle, Phone, Pizza } from "lucide-react";
+import { Builder } from "./Builder";
+import { Header, NAV } from "./Header";
+import { Home } from "./Home";
+import { whatsappUrl } from "./logic.js";
+import { Menu } from "./Menu";
+import { href, page } from "./nav";
+import { About, Contact, Gallery } from "./Pages";
+import { DEVELOPER, PLACE } from "./site";
+
+const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I want to order.`);
+const PAGES = { home: Home, pizza: Builder, menu: Menu, gallery: Gallery, about: About, contact: Contact };
+
+export default function App() {
+  const Page = PAGES[page];
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <Header />
+
+      <main id="main"><Page /></main>
+
+      <footer>
+        <div className="wrap">
+          <div>
+            <p className="brand">{PLACE.name}</p>
+            <p>{PLACE.tagline}</p>
+            <p>{PLACE.hoursText}</p>
+          </div>
+          <nav aria-label="Footer pages">
+            {NAV.map(({ label, slug }) => <a key={label} href={href(slug)}>{label}</a>)}
+          </nav>
+          <p>Sample website by <a href={whatsappUrl(DEVELOPER.phone, `I want a website like ${PLACE.name}.`)} target="_blank" rel="noreferrer">{DEVELOPER.name}</a></p>
+        </div>
+      </footer>
+
+      {/* The builder has its own price bar there. */}
+      {page !== "pizza" && (
+        <nav aria-label="Quick actions" className="quick">
+          <a className="btn" href={`tel:+91${PLACE.phone}`}><Phone size={18} aria-hidden />Call</a>
+          <a className="btn" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
+          <a className="btn main" href={href("pizza/")}><Pizza size={18} aria-hidden />Build</a>
+        </nav>
+      )}
+    </>
+  );
+}
