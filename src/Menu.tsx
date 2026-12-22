@@ -120,13 +120,14 @@ function Card({ dish, size, onOpen, onAdd, added }: { dish: Dish; size: SizeId; 
   const preview = list.charAt(0).toUpperCase() + list.slice(1);
   return (
     <li className="dish">
-      <button type="button" className="dish-open" onClick={onOpen} aria-label={`${dish.name}, ${rupees(costOf(dish, size))}. See what is in it`}>
+      <button type="button" className="dish-open" onClick={onOpen}>
         <span className="dish-pic">
           <img src={photo(dish.img)} alt="" width={900} height={900} loading="lazy" />
           {dish.tag && <span className="badge">{dish.tag}</span>}
         </span>
         <span className="dish-name"><Mark veg={dish.veg} />{dish.name}<Spice level={dish.spice} /></span>
         <span className="dish-about">{preview}</span>
+        <span className="sr">See what is in it</span>
       </button>
       <div className="dish-buy">
         <b>{rupees(costOf(dish, size))}</b>
