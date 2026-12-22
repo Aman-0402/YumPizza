@@ -39,6 +39,7 @@ To remake the film: in the dev server call `const f = mountFilm(720, 2)` from `s
 
 ## Progress
 
+- 2026-12-22: menu page laid out in two columns: a sticky filter panel on the left (search, kind of food with counts, pizza size, veg and spicy only, clear) and the dishes on the right; on phones the filters sit above the dishes with the kinds in one scrolling row.
 - 2026-12-22: `recover.ts` (a build plugin) adds `recover.js` to every page: if a script or stylesheet of the site 404s after a deploy (old cached HTML), the page reloads once by itself instead of staying blank.
 - 2026-12-22: menu upgrade: 28 dishes with a search box, kind filters and a dialog per dish that lists the ingredients, allergens and spice; eight more house pizzas drawn in 3D; real CC0 photos (`r-*.webp`) for starters, pasta, desserts, drinks, combos and five pizzas; home page gets a search box, kind tiles and a photo of the oven fire.
 - 2026-12-22: first version: opening film, home, 3D builder with half and half, menu and basket, gallery, about, contact.

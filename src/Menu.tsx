@@ -24,7 +24,7 @@ export function Spice({ level }: { level: number }) {
   );
 }
 
-const SUGGEST = ["paneer", "chicken", "mushroom", "cheese", "chocolate", "garlic", "spicy"];
+const SUGGEST = ["paneer", "chicken", "cheese", "chocolate", "spicy"];
 
 /** One dish, opened: a picture, what is in it, what to know before eating it, and a way to order it. */
 function Detail({ dish, size, setSize, onClose, onAdd, onOpen }: { dish: Dish; size: SizeId; setSize: (s: SizeId) => void; onClose: () => void; onAdd: (d: Dish) => void; onOpen: (id: string) => void }) {
@@ -176,49 +176,66 @@ export function Menu() {
       <h1>Menu</h1>
       <p className="lead">{MENU.length} things to eat and drink. Search for a dish or an ingredient, tap one to see what is in it, then send the list on WhatsApp. Pay at the counter or to the rider.</p>
 
-      <form className="search" role="search" onSubmit={(e) => e.preventDefault()}>
-        <label htmlFor="menu-search" className="sr">Search the menu</label>
-        <Search size={20} aria-hidden />
-        <input id="menu-search" type="search" value={q} placeholder="Search a dish or an ingredient: paneer, garlic, chocolate" autoComplete="off" enterKeyHint="search" onChange={(e) => setQ(e.target.value)} />
-        {q && <button type="button" className="search-x" aria-label="Clear the search" onClick={() => setQ("")}><X size={18} aria-hidden /></button>}
-      </form>
-      {!q && (
-        <p className="suggest">Try:{" "}
-          {SUGGEST.map((w) => <button key={w} type="button" onClick={() => (w === "spicy" ? setSpicy(true) : setQ(w))}>{w}</button>)}
-        </p>
-      )}
+      <div className="menu-layout">
+        <aside className="menu-side" aria-label="Filters">
+          <form className="search" role="search" onSubmit={(e) => e.preventDefault()}>
+            <label htmlFor="menu-search" className="sr">Search the menu</label>
+            <Search size={20} aria-hidden />
+            <input id="menu-search" type="search" value={q} placeholder="Search the menu" autoComplete="off" enterKeyHint="search" onChange={(e) => setQ(e.target.value)} />
+            {q && <button type="button" className="search-x" aria-label="Clear the search" onClick={() => setQ("")}><X size={18} aria-hidden /></button>}
+          </form>
+          {!q && (
+            <p className="suggest">Try:{" "}
+              {SUGGEST.map((w) => <button key={w} type="button" onClick={() => (w === "spicy" ? setSpicy(true) : setQ(w))}>{w}</button>)}
+            </p>
+          )}
 
-      <div className="menu-bar">
-        <div className="chips" role="group" aria-label="Kind of food">
-          <button type="button" aria-pressed={cat === "all"} onClick={() => setCat("all")}>All<small>{found.length}</small></button>
-          {CATS.map((c) => <button key={c.id} type="button" aria-pressed={cat === c.id} onClick={() => setCat(c.id)}>{c.name}<small>{inCat(c.id).length}</small></button>)}
-        </div>
-        <div className="menu-opts">
-          <div className="chips" role="group" aria-label="Pizza size">
-            {SIZES.map((s) => <button key={s.id} type="button" aria-pressed={size === s.id} onClick={() => setSize(s.id)}>{s.name} {s.inches}&quot;</button>)}
+          <div className="side-group" role="group" aria-labelledby="side-kind">
+            <h2 id="side-kind">Kind of food</h2>
+            <div className="kind-list">
+              <button type="button" aria-pressed={cat === "all"} onClick={() => setCat("all")}>All<small>{found.length}</small></button>
+              {CATS.map((c) => <button key={c.id} type="button" aria-pressed={cat === c.id} onClick={() => setCat(c.id)}>{c.name}<small>{inCat(c.id).length}</small></button>)}
+            </div>
           </div>
-          <label className="check"><input type="checkbox" checked={vegOnly} onChange={(e) => setVegOnly(e.target.checked)} />Veg only</label>
-          <label className="check"><input type="checkbox" checked={spicy} onChange={(e) => setSpicy(e.target.checked)} />Spicy only</label>
+
+          <div className="side-group" role="group" aria-labelledby="side-size">
+            <h2 id="side-size">Pizza size</h2>
+            <div className="chips">
+              {SIZES.map((s) => <button key={s.id} type="button" aria-pressed={size === s.id} onClick={() => setSize(s.id)}>{s.name} {s.inches}&quot;</button>)}
+            </div>
+          </div>
+
+          <div className="side-group side-checks" role="group" aria-labelledby="side-only">
+            <h2 id="side-only">Show only</h2>
+            <label className="check"><input type="checkbox" checked={vegOnly} onChange={(e) => setVegOnly(e.target.checked)} />Veg only</label>
+            <label className="check"><input type="checkbox" checked={spicy} onChange={(e) => setSpicy(e.target.checked)} />Spicy only</label>
+          </div>
+
+          {(q || cat !== "all" || vegOnly || spicy) && (
+            <button type="button" className="side-clear" onClick={() => { setQ(""); setCat("all"); setVegOnly(false); setSpicy(false); }}>Clear filters</button>
+          )}
+        </aside>
+
+        <div className="menu-main">
+          <p className="menu-count" role="status">{said || `${shown.length} ${shown.length === 1 ? "dish" : "dishes"}${q.trim() ? ` for "${q.trim()}"` : ""}`}</p>
+          {!shown.length ? (
+            <div className="none">
+              <h2>Nothing matches{q.trim() ? ` "${q.trim()}"` : ""}</h2>
+              <p>Try a shorter word, like paneer, chicken or cheese, or clear the filters.</p>
+              <button type="button" className="btn main" onClick={() => { setQ(""); setCat("all"); setVegOnly(false); setSpicy(false); }}>Show everything</button>
+            </div>
+          ) : (
+            groups.map((g) => (
+              <section key={g.id} aria-labelledby={`g-${g.id}`}>
+                <h2 id={`g-${g.id}`}>{g.name}<small>{inCat(g.id).length}</small></h2>
+                <ul className="dishes">
+                  {inCat(g.id).map((d) => <Card key={d.id} dish={d} size={size} added={just === d.id} onOpen={() => setOpen(d.id)} onAdd={() => addDish(d)} />)}
+                </ul>
+              </section>
+            ))
+          )}
         </div>
       </div>
-      <p className="sr" role="status">{said || `${shown.length} dishes shown`}</p>
-
-      {!shown.length ? (
-        <div className="none">
-          <h2>Nothing matches{q.trim() ? ` "${q.trim()}"` : ""}</h2>
-          <p>Try a shorter word, like paneer, chicken or cheese, or clear the filters.</p>
-          <button type="button" className="btn main" onClick={() => { setQ(""); setCat("all"); setVegOnly(false); setSpicy(false); }}>Show everything</button>
-        </div>
-      ) : (
-        groups.map((g) => (
-          <section key={g.id} aria-labelledby={`g-${g.id}`}>
-            <h2 id={`g-${g.id}`}>{g.name}<small>{inCat(g.id).length}</small></h2>
-            <ul className="dishes">
-              {inCat(g.id).map((d) => <Card key={d.id} dish={d} size={size} added={just === d.id} onOpen={() => setOpen(d.id)} onAdd={() => addDish(d)} />)}
-            </ul>
-          </section>
-        ))
-      )}
 
       {dish && <Detail dish={dish} size={size} setSize={setSize} onClose={() => setOpen(null)} onAdd={addDish} onOpen={setOpen} />}
 
