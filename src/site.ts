@@ -41,11 +41,11 @@ export const CRUSTS: { id: CrustId; name: string; price: number; about: string }
   { id: "burst", name: "Cheese burst", price: 90, about: "Cheese tucked inside the rim." },
 ];
 
-export const SAUCES: { id: SauceId; name: string; price: number; color: string }[] = [
-  { id: "tomato", name: "Tomato basil", price: 0, color: "#b8261a" },
-  { id: "makhani", name: "Makhani", price: 30, color: "#dd6a26" },
-  { id: "pesto", name: "Green pesto", price: 40, color: "#5f8a2a" },
-  { id: "white", name: "White garlic", price: 30, color: "#f3e3bd" },
+export const SAUCES: { id: SauceId; name: string; price: number; color: string; note: string }[] = [
+  { id: "tomato", name: "Tomato basil", price: 0, color: "#b8261a", note: "Whole tomatoes crushed by hand with garlic and basil." },
+  { id: "makhani", name: "Makhani", price: 30, color: "#dd6a26", note: "Creamy tomato and butter gravy with a mild spice. Contains milk." },
+  { id: "pesto", name: "Green pesto", price: 40, color: "#5f8a2a", note: "Basil, garlic, cashew and olive oil. Contains nuts." },
+  { id: "white", name: "White garlic", price: 30, color: "#f3e3bd", note: "Garlic, cream and a little cheese. Contains milk." },
 ];
 
 export const CHEESES: { id: CheeseId; name: string; price: number }[] = [
@@ -53,41 +53,43 @@ export const CHEESES: { id: CheeseId; name: string; price: number }[] = [
   { id: "extra", name: "Extra cheese", price: 60 },
 ];
 
-export const TOPPINGS: { id: ToppingId; name: string; price: number; veg: boolean; color: string }[] = [
-  { id: "onion", name: "Onion", price: 30, veg: true, color: "#a5478c" },
-  { id: "capsicum", name: "Capsicum", price: 30, veg: true, color: "#3f8b2f" },
-  { id: "tomato", name: "Tomato", price: 30, veg: true, color: "#e2402b" },
-  { id: "corn", name: "Sweet corn", price: 35, veg: true, color: "#ffc81f" },
-  { id: "mushroom", name: "Mushroom", price: 45, veg: true, color: "#d9bd95" },
-  { id: "olive", name: "Black olive", price: 45, veg: true, color: "#2a2025" },
-  { id: "jalapeno", name: "Jalapeno", price: 40, veg: true, color: "#6c9a24" },
-  { id: "paneer", name: "Paneer tikka", price: 70, veg: true, color: "#f6d9a0" },
-  { id: "basil", name: "Fresh basil", price: 25, veg: true, color: "#1f6b34" },
-  { id: "pepperoni", name: "Chicken pepperoni", price: 90, veg: false, color: "#a8321f" },
-  { id: "chicken", name: "Chicken tikka", price: 90, veg: false, color: "#c96a25" },
+export const TOPPINGS: { id: ToppingId; name: string; price: number; veg: boolean; color: string; note: string }[] = [
+  { id: "onion", name: "Onion", price: 30, veg: true, color: "#a5478c", note: "Sliced thin, so it softens and sweetens in the oven." },
+  { id: "capsicum", name: "Capsicum", price: 30, veg: true, color: "#3f8b2f", note: "Green capsicum, cut in rings for a fresh crunch." },
+  { id: "tomato", name: "Tomato", price: 30, veg: true, color: "#e2402b", note: "Ripe tomato slices that bake down to a sweet jam." },
+  { id: "corn", name: "Sweet corn", price: 35, veg: true, color: "#ffc81f", note: "Sweet corn kernels, boiled and drained." },
+  { id: "mushroom", name: "Mushroom", price: 45, veg: true, color: "#d9bd95", note: "Button mushrooms, sliced and baked until golden." },
+  { id: "olive", name: "Black olive", price: 45, veg: true, color: "#2a2025", note: "Black olives, pitted and sliced. Salty and a little bitter." },
+  { id: "jalapeno", name: "Jalapeno", price: 40, veg: true, color: "#6c9a24", note: "Pickled green jalapeno rings. This is where the heat comes from." },
+  { id: "paneer", name: "Paneer tikka", price: 70, veg: true, color: "#f6d9a0", note: "Cottage cheese cubes marinated in yoghurt and spices, then roasted." },
+  { id: "basil", name: "Fresh basil", price: 25, veg: true, color: "#1f6b34", note: "Fresh basil leaves, added after the bake so they stay green." },
+  { id: "pepperoni", name: "Chicken pepperoni", price: 90, veg: false, color: "#a8321f", note: "Spiced chicken pepperoni that crisps at the edges." },
+  { id: "chicken", name: "Chicken tikka", price: 90, veg: false, color: "#c96a25", note: "Chicken marinated in yoghurt and tandoori spices, then roasted." },
 ];
 
 /** Ready pizzas: the gallery, the menu, the home page, and the still pictures on phones. */
-export const SIGNATURES: { id: string; name: string; about: string; pizza: Pizza }[] = [
-  { id: "farmhouse", name: "Farmhouse", about: "Onion, capsicum, tomato and mushroom.", pizza: { size: "m", crust: "classic", sauce: "tomato", cheese: "regular", toppings: { onion: "w", capsicum: "w", tomato: "w", mushroom: "w" } } },
+export type Signature = { id: string; name: string; about: string; pizza: Pizza; tag?: "Bestseller" | "New" | "Spicy" | "Chef pick" };
+export const SIGNATURES: Signature[] = [
+  { id: "farmhouse", name: "Farmhouse", tag: "Bestseller", about: "Onion, capsicum, tomato and mushroom.", pizza: { size: "m", crust: "classic", sauce: "tomato", cheese: "regular", toppings: { onion: "w", capsicum: "w", tomato: "w", mushroom: "w" } } },
   { id: "margherita", name: "Margherita", about: "Tomato, mozzarella and basil.", pizza: { size: "m", crust: "classic", sauce: "tomato", cheese: "extra", toppings: { basil: "w" } } },
-  { id: "paneer", name: "Paneer makhani", about: "Paneer tikka, onion and capsicum on makhani.", pizza: { size: "m", crust: "classic", sauce: "makhani", cheese: "regular", toppings: { paneer: "w", onion: "w", capsicum: "w" } } },
+  { id: "paneer", name: "Paneer makhani", tag: "Chef pick", about: "Paneer tikka, onion and capsicum on makhani.", pizza: { size: "m", crust: "classic", sauce: "makhani", cheese: "regular", toppings: { paneer: "w", onion: "w", capsicum: "w" } } },
   { id: "corn", name: "Cheese and corn", about: "Sweet corn under a double layer of cheese.", pizza: { size: "m", crust: "burst", sauce: "white", cheese: "extra", toppings: { corn: "w" } } },
   { id: "garden", name: "Pesto garden", about: "Olives, jalapeno, mushroom and tomato on pesto.", pizza: { size: "m", crust: "thin", sauce: "pesto", cheese: "regular", toppings: { olive: "w", jalapeno: "w", mushroom: "w", tomato: "w" } } },
-  { id: "pepperoni", name: "Pepperoni", about: "Chicken pepperoni, edge to edge.", pizza: { size: "m", crust: "classic", sauce: "tomato", cheese: "extra", toppings: { pepperoni: "w" } } },
+  { id: "pepperoni", name: "Pepperoni", tag: "Bestseller", about: "Chicken pepperoni, edge to edge.", pizza: { size: "m", crust: "classic", sauce: "tomato", cheese: "extra", toppings: { pepperoni: "w" } } },
   { id: "tikka", name: "Chicken tikka", about: "Tikka, onion and jalapeno.", pizza: { size: "m", crust: "classic", sauce: "makhani", cheese: "regular", toppings: { chicken: "w", onion: "w", jalapeno: "w" } } },
   { id: "halves", name: "Half and half", about: "Paneer on one side, pepperoni on the other.", pizza: { size: "l", crust: "classic", sauce: "tomato", cheese: "regular", toppings: { paneer: "l", capsicum: "l", pepperoni: "r", olive: "r" } } },
+  { id: "mushroom", name: "Mushroom melt", tag: "New", about: "Mushroom and onion in white garlic sauce, with extra cheese and basil.", pizza: { size: "m", crust: "classic", sauce: "white", cheese: "extra", toppings: { mushroom: "w", onion: "w", basil: "w" } } },
+  { id: "mexican", name: "Mexican wave", tag: "Spicy", about: "Corn, jalapeno, capsicum and olives. Hot, sweet and crunchy.", pizza: { size: "m", crust: "classic", sauce: "tomato", cheese: "regular", toppings: { corn: "w", jalapeno: "w", capsicum: "w", olive: "w" } } },
+  { id: "veggie", name: "Veggie supreme", tag: "New", about: "Six vegetables on one pizza, for people who want it all.", pizza: { size: "m", crust: "classic", sauce: "tomato", cheese: "regular", toppings: { onion: "w", capsicum: "w", tomato: "w", corn: "w", mushroom: "w", olive: "w" } } },
+  { id: "spicypaneer", name: "Spicy paneer", tag: "Spicy", about: "Paneer tikka, jalapeno and onion on makhani sauce.", pizza: { size: "m", crust: "thin", sauce: "makhani", cheese: "regular", toppings: { paneer: "w", jalapeno: "w", onion: "w" } } },
+  { id: "tandoori", name: "Tandoori chicken", about: "Chicken tikka, onion and capsicum on makhani sauce.", pizza: { size: "m", crust: "classic", sauce: "makhani", cheese: "regular", toppings: { chicken: "w", onion: "w", capsicum: "w" } } },
+  { id: "supreme", name: "Chicken supreme", tag: "New", about: "Tikka, pepperoni, mushroom and olives. The big one.", pizza: { size: "m", crust: "classic", sauce: "tomato", cheese: "extra", toppings: { chicken: "w", pepperoni: "w", mushroom: "w", olive: "w" } } },
+  { id: "cheesetomato", name: "Cheese and tomato", about: "A thin crust with sliced tomato, basil and extra cheese.", pizza: { size: "m", crust: "thin", sauce: "tomato", cheese: "extra", toppings: { tomato: "w", basil: "w" } } },
+  { id: "mediterranean", name: "Mediterranean", tag: "New", about: "Olives, tomato and onion on green pesto, with fresh basil.", pizza: { size: "m", crust: "thin", sauce: "pesto", cheese: "regular", toppings: { olive: "w", tomato: "w", onion: "w", basil: "w" } } },
 ];
 
-export const SIDES: { id: string; name: string; price: number; unit: string; veg: boolean }[] = [
-  { id: "garlic", name: "Garlic bread", price: 119, unit: "6 pieces", veg: true },
-  { id: "stuffed", name: "Cheese stuffed garlic bread", price: 169, unit: "4 pieces", veg: true },
-  { id: "pasta", name: "White sauce pasta", price: 179, unit: "1 bowl", veg: true },
-  { id: "wings", name: "Peri peri chicken wings", price: 229, unit: "6 pieces", veg: false },
-  { id: "lava", name: "Choco lava cake", price: 99, unit: "1 piece", veg: true },
-  { id: "soda", name: "Masala lemon soda", price: 69, unit: "300 ml", veg: true },
-  { id: "coffee", name: "Cold coffee", price: 109, unit: "300 ml", veg: true },
-];
+/** The pizzas shown on the home page and in the picker. */
+export const FEATURED = ["farmhouse", "margherita", "paneer", "pepperoni", "tikka", "garden"];
 
 export const DELIVERY_FEE = 40;
 export const FREE_DELIVERY_OVER = 499;

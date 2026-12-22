@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { deliveryFee, fromQuery, meatOn, openNow, orderText, partyPlan, pizzaPrice, pizzaText, toQuery } from "../src/logic.js";
+import { deliveryFee, fromQuery, matchesAll, meatOn, openNow, orderText, partyPlan, pizzaPrice, pizzaText, toQuery } from "../src/logic.js";
 
 const lists = {
   sizes: [{ id: "s", name: "Small", price: 100, toppingRate: 0.5 }, { id: "m", name: "Medium", price: 200, toppingRate: 1 }],
@@ -50,4 +50,14 @@ test("party pizzas round up and split veg", () => {
 test("opening hours follow Indian time", () => {
   assert.equal(openNow(11, 23, new Date("2026-12-22T06:00:00Z")), true);
   assert.equal(openNow(11, 23, new Date("2026-12-22T19:00:00Z")), false);
+});
+
+test("search needs every word, ignores case and punctuation, and an empty search matches all", () => {
+  const text = "Farmhouse. Tomato basil sauce, mozzarella, onion, capsicum, mushroom";
+  assert.equal(matchesAll(text, "mushroom"), true);
+  assert.equal(matchesAll(text, "  ONION,  capsicum "), true);
+  assert.equal(matchesAll(text, "paneer"), false);
+  assert.equal(matchesAll(text, "onion paneer"), false);
+  assert.equal(matchesAll(text, ""), true);
+  assert.equal(matchesAll(text, "!!"), true);
 });

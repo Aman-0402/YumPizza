@@ -121,3 +121,10 @@ export const partyMessage = ({ place, name, people, day, plan }) =>
     day ? `Day: ${day}` : "",
     plan ? `About ${plan.total} large pizzas: ${plan.veg} veg, ${plan.nonVeg} non-veg.` : "",
   ].filter(Boolean).join("\n");
+
+/** Whether a piece of text holds every word typed in a search box. "paneer onion" needs both words. An empty search matches everything. */
+export function matchesAll(text, query) {
+  const words = String(query).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const hay = String(text).toLowerCase();
+  return words.every((w) => hay.includes(w));
+}

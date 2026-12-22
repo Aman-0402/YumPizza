@@ -1,15 +1,18 @@
 import { useState, type FormEvent } from "react";
-import { Minus, Plus, Send } from "lucide-react";
+import { Minus, Plus, Search, Send } from "lucide-react";
 import { partyMessage, partyPlan, rupees, whatsappUrl } from "./logic.js";
 import { openText } from "./Header";
 import { href } from "./nav";
 import { PizzaStage } from "./PizzaStage";
 import { add, builderHref, isVeg, Mark, photo, priceOf } from "./shared";
-import { PLACE, SIGNATURES, SIZES } from "./site";
+import { CATS, dishOf } from "./dishes";
+import { FEATURED, PLACE, SIGNATURES, SIZES } from "./site";
+
+const PICKS = FEATURED.map((id) => SIGNATURES.find((s) => s.id === id)!);
 
 function Hero() {
   const [at, setAt] = useState(0);
-  const chosen = SIGNATURES[at];
+  const chosen = PICKS[at];
   return (
     <section className="hero">
       <div className="wrap hero-grid">
@@ -20,12 +23,17 @@ function Hero() {
             <a className="btn cheese" href={href("pizza/")}>Build your pizza</a>
             <a className="btn" href={href("menu/")}>See the menu</a>
           </div>
+          <form className="search hero-search" role="search" action={href("menu/")} method="get">
+            <label htmlFor="home-search" className="sr">Search the menu</label>
+            <Search size={20} aria-hidden />
+            <input id="home-search" name="q" type="search" placeholder="Search the menu: paneer, garlic, chocolate" autoComplete="off" enterKeyHint="search" />
+          </form>
         </div>
         <div className="hero-pizza">
           <PizzaStage pizza={chosen.pizza} sway />
           <div className="picker">
             <div className="chips" role="group" aria-label="Show a pizza">
-              {SIGNATURES.map((s, i) => <button key={s.id} type="button" aria-pressed={i === at} onClick={() => setAt(i)}>{s.name}</button>)}
+              {PICKS.map((s, i) => <button key={s.id} type="button" aria-pressed={i === at} onClick={() => setAt(i)}>{s.name}</button>)}
             </div>
             <div className="picker-foot">
               <p><Mark veg={isVeg(chosen.pizza)} />{chosen.about} {SIZES.find((s) => s.id === chosen.pizza.size)!.name}, {rupees(priceOf(chosen.pizza))}</p>
@@ -39,23 +47,59 @@ function Hero() {
   );
 }
 
+const SHELF = ["farmhouse", "margherita", "pepperoni", "mushroom"];
+
 function Favourites() {
   return (
     <section className="wrap section">
       <h2>What people order first</h2>
       <ul className="cards">
-        {SIGNATURES.slice(0, 4).map((s) => (
-          <li key={s.id}>
-            <a href={builderHref(s.pizza)} aria-label={`Change the ${s.name}`}><img src={photo(s.id)} alt={`${s.name} pizza, 3D picture`} width={900} height={900} loading="lazy" /></a>
-            <h3><Mark veg={isVeg(s.pizza)} />{s.name}</h3>
-            <p>{s.about}</p>
+        {SHELF.map((id) => dishOf(id)!).map((d) => (
+          <li key={d.id}>
+            <a href={`${href("menu/")}?d=${d.id}`} aria-label={`${d.name}: see what is in it`}><img src={photo(d.img)} alt="" width={900} height={900} loading="lazy" /></a>
+            <h3><Mark veg={d.veg} />{d.name}</h3>
+            <p>{d.about}</p>
             <div>
-              <b>{rupees(priceOf(s.pizza))}</b>
-              <button type="button" className="btn small" aria-label={`Add ${s.name}`} onClick={() => add({ pizza: s.pizza, count: 1 })}>Add</button>
+              <b>{rupees(priceOf(d.signature!.pizza))}</b>
+              <a className="btn small" href={`${href("menu/")}?d=${d.id}`}>See what is in it</a>
             </div>
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/** The menu by kind, each with a picture, so a visitor can jump to what they want. */
+const TILES: Record<string, string> = { pizza: "r-margherita", starter: "r-garlic", pasta: "r-pasta", dessert: "r-lava", drink: "r-coffee", combo: "r-veggie" };
+function Kinds() {
+  return (
+    <section className="wrap section">
+      <h2>Pizza, and everything round it</h2>
+      <ul className="kinds">
+        {CATS.map((c) => (
+          <li key={c.id}>
+            <a href={`${href("menu/")}?c=${c.id}`}>
+              <img src={photo(TILES[c.id])} alt="" width={600} height={600} loading="lazy" />
+              <span>{c.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** A full-width photo of the fire, then a few lines that go with it. */
+function Fire() {
+  return (
+    <section className="fire">
+      <img src={photo("r-oven")} alt="" width={1600} height={900} loading="lazy" />
+      <div className="wrap">
+        <h2>About 90 seconds in the fire</h2>
+        <p>The oven runs hot all day. The rim puffs, the cheese spots brown and your pizza is boxed the moment it comes out.</p>
+        <a className="btn cheese" href={href("menu/")}>See what is cooking</a>
+      </div>
     </section>
   );
 }
@@ -172,6 +216,8 @@ export function Home() {
     <>
       <Hero />
       <Favourites />
+      <Kinds />
+      <Fire />
       <Halves />
       <Steps />
       <Party />

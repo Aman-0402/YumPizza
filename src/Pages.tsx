@@ -3,6 +3,7 @@ import { Clock, MapPin, Phone } from "lucide-react";
 import { openText } from "./Header";
 import { Band, Party, Steps } from "./Home";
 import { openNow, rupees } from "./logic.js";
+import { href } from "./nav";
 import { builderHref, isVeg, Mark, photo, priceOf } from "./shared";
 import { PLACE, SIGNATURES } from "./site";
 
@@ -13,14 +14,14 @@ export function Gallery() {
     <>
       <section className="wrap section page">
         <h1>House pizzas</h1>
-        <p className="lead">Open any one in the builder and make it yours. These are 3D pictures, not photos.</p>
+        <p className="lead">Tap one to see what is on it, or open it in the builder and make it yours. These are 3D pictures drawn from the same models as the builder.</p>
         <div className="chips" role="group" aria-label="Show">
           {([["all", "All"], ["veg", "Veg"], ["meat", "Non-veg"]] as const).map(([id, name]) => <button key={id} type="button" aria-pressed={show === id} onClick={() => setShow(id)}>{name}</button>)}
         </div>
         <ul className="cards gallery">
           {pizzas.map((s, i) => (
             <li key={s.id}>
-              <a href={builderHref(s.pizza)} aria-label={`Change the ${s.name}`}><img src={photo(s.id)} alt={`${s.name} pizza, 3D picture`} width={900} height={900} loading={i < 2 ? "eager" : "lazy"} /></a>
+              <a href={`${href("menu/")}?d=${s.id}`} aria-label={`${s.name}: see what is in it`}><img src={photo(s.id)} alt={`${s.name} pizza, 3D picture`} width={900} height={900} loading={i < 2 ? "eager" : "lazy"} /></a>
               <h2><Mark veg={isVeg(s.pizza)} />{s.name}</h2>
               <p>{s.about}</p>
               <div>
@@ -52,7 +53,7 @@ export function About() {
           <h1>One oven, one dough, made to order</h1>
           <p className="lead">Yum Pizza is a sample pizza shop. The dough rests for a day, the sauce is made here, and each pizza goes into the fire only after you order it.</p>
         </div>
-        <img src={photo("margherita")} alt="Margherita pizza, 3D picture" width={900} height={900} />
+        <img src={photo("r-margherita")} alt="A wood-fired Margherita pizza, sample photo" width={800} height={800} />
       </section>
       <Steps />
       <section className="wrap section faq">

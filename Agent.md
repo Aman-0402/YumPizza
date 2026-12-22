@@ -7,7 +7,7 @@ Sample pizza shop website, one of the portfolio demos. React, TypeScript, Vite 8
 - **Commit and push to `origin/main` after every change**, without waiting to be asked.
 - **No co-author.** No `Co-Authored-By` line or any other co-author or tool attribution in commits.
 - Add an entry to "Progress" below with every change, and keep "Still to do" current.
-- Keep `noindex`. No real business's name, prices or photos, no invented reviews or ratings. No online payment.
+- Keep `noindex`. No real business's name, prices or photos (CC0 or public-domain stand-in photos are allowed, credited in `PHOTOS.md`), no invented reviews or ratings. No online payment.
 - This repository is public: no lead data, no secrets.
 - Respect `prefers-reduced-motion`. Keep the page free of sideways scroll from 320px to 2560px.
 - Content width is 1450px (`.wrap` in `src/index.css`), chosen by the owner. Phones matter most: check every change at 390px.
@@ -20,7 +20,8 @@ Sample pizza shop website, one of the portfolio demos. React, TypeScript, Vite 8
 
 | File | What |
 |---|---|
-| `src/site.ts` | All content: place, sizes, crusts, sauces, cheeses, toppings, house pizzas, sides, delivery fee and times |
+| `src/site.ts` | Content: place, sizes, crusts, sauces, cheeses, toppings (each with a note), 16 house pizzas, delivery fee and times |
+| `src/dishes.ts` | The whole menu as one list of dishes (15 pizzas built from `site.ts`, plus starters, pasta, desserts, drinks, combos): ingredients, allergens, spice, picture, "goes with"; `search()` finds by name or ingredient |
 | `src/logic.js` | Price (a half topping costs half), shareable address, party planner, opening hours, WhatsApp messages (tests in `test/`) |
 | `src/shared.tsx` | The basket, kept in localStorage `yum-order` |
 | `src/pizza/build.ts` | The pizza from code: textures, crusts, sauce, cheese, toppings, wooden peel |
@@ -29,7 +30,7 @@ Sample pizza shop website, one of the portfolio demos. React, TypeScript, Vite 8
 | `src/pizza/film.ts` | Dev only: the opening film (dough tossed, sauced, topped, baked in a wood oven), saved frame by frame into `public/intro.mp4` |
 | `src/PizzaStage.tsx` | Picture or live 3D |
 | `src/Header.tsx` | Top bar; below 900px the pages sit in a panel behind one button |
-| `src/Home.tsx`, `Builder.tsx`, `Menu.tsx`, `Order.tsx`, `Pages.tsx` | Home; pizza builder; menu; basket; gallery, about, contact |
+| `src/Home.tsx`, `Builder.tsx`, `Menu.tsx`, `Order.tsx`, `Pages.tsx` | Home (search, kinds of food, a photo of the fire); pizza builder; menu (search box, kind chips, veg and spicy filters, cards, a dialog per dish; `?q=` `?c=` `?d=` in the address); basket; gallery, about, contact |
 | `src/Intro.tsx` | Plays the film once per visit; a drawn pizza if it cannot play; `?intro` replays it |
 
 Each page is its own HTML file (`data-page` picks what to show). Phones see rendered pictures and load three.js only after a change, "Pull a slice" or "Turn it in 3D". After changing how a pizza looks or a house pizza, re-draw the pictures.
@@ -38,6 +39,7 @@ To remake the film: in the dev server call `const f = mountFilm(720, 2)` from `s
 
 ## Progress
 
+- 2026-12-22: menu upgrade: 28 dishes with a search box, kind filters and a dialog per dish that lists the ingredients, allergens and spice; eight more house pizzas drawn in 3D; real CC0 photos (`r-*.webp`) for starters, pasta, desserts, drinks, combos and five pizzas; home page gets a search box, kind tiles and a photo of the oven fire.
 - 2026-12-22: first version: opening film, home, 3D builder with half and half, menu and basket, gallery, about, contact.
 
 ## Still to do

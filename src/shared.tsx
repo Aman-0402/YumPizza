@@ -2,7 +2,8 @@
 import { useEffect, useState } from "react";
 import { meatOn, pizzaPrice, pizzaText, toQuery } from "./logic.js";
 import { href } from "./nav";
-import { CHEESES, CRUSTS, SAUCES, SIDES, SIGNATURES, SIZES, TOPPINGS, type Pizza, type Side, type ToppingId } from "./site";
+import { SIDES } from "./dishes";
+import { CHEESES, CRUSTS, SAUCES, SIGNATURES, SIZES, TOPPINGS, type Pizza, type Side, type ToppingId } from "./site";
 
 export const photo = (name: string) => `${import.meta.env.BASE_URL}photos/${name}.webp`;
 
