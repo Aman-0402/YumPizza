@@ -100,6 +100,8 @@ button:disabled { cursor: default; opacity: 0.4; }
 .top :focus-visible, .hero-copy :focus-visible, footer :focus-visible, .band :focus-visible, .halves :focus-visible { outline-color: var(--cheese); }
 footer { background: var(--ink); color: var(--crust); padding-block: 3rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; }
+footer .wrap.foot-domain { display: block; margin-top: 1.5rem; }
+footer .wrap.foot-domain > p { max-width: 42rem; margin: 0; justify-self: start; }
 footer a, footer .brand { color: var(--cheese); }
 footer .brand { text-shadow: none; }
 footer nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; align-content: flex-start; }
